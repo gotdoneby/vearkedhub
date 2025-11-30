@@ -1,0 +1,134 @@
+
+
+if game.CoreGui:FindFirstChild("SpeedHub") then
+    game.CoreGui.SpeedHub:Destroy()
+end
+
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SpeedHub"
+gui.Parent = game.CoreGui
+gui.ResetOnSpawn = false
+
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 350, 0, 420)
+frame.Position = UDim2.new(0.5, -175, 0.5, -210)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+
+local title = Instance.new("Frame")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+title.BorderSizePixel = 0
+title.Parent = frame
+
+local titleText = Instance.new("TextLabel")
+titleText.Size = UDim2.new(1, -40, 1, 0)
+titleText.Position = UDim2.new(0, 10, 0, 0)
+titleText.BackgroundTransparency = 1
+titleText.Text = "SpeedHub"
+titleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleText.TextSize = 20
+titleText.Font = Enum.Font.GothamBold
+titleText.TextXAlignment = Enum.TextXAlignment.Left
+titleText.Parent = title
+
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(0, 40, 1, 0)
+close.Position = UDim2.new(1, -40, 0, 0)
+close.BackgroundTransparency = 1
+close.Text = "X"
+close.TextColor3 = Color3.fromRGB(255, 80, 80)
+close.TextSize = 24
+close.Font = Enum.Font.GothamBold
+close.Parent = title
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+
+local container = Instance.new("Frame")
+container.Size = UDim2.new(1, 0, 1, -40)
+container.Position = UDim2.new(0, 0, 0, 40)
+container.BackgroundTransparency = 1
+container.Parent = frame
+
+local list = Instance.new("UIListLayout")
+list.Padding = UDim.new(0, 8)
+list.FillDirection = Enum.FillDirection.Vertical
+list.HorizontalAlignment = Enum.HorizontalAlignment.Center
+list.SortOrder = Enum.SortOrder.LayoutOrder
+list.Parent = container
+
+
+local function createButton(name, callback)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 320, 0, 40)
+    btn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 16
+    btn.Text = name
+    btn.Parent = container
+    btn.AutoButtonColor = true
+
+    btn.MouseButton1Click:Connect(callback)
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = btn
+end
+
+
+createButton("Infinite Yield", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source",
+        true
+    ))()
+end)
+
+createButton("Voidware 99 Nights", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua",
+        true
+    ))()
+end)
+
+createButton("PreppyHub Spelling Bee Auto-Type", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/PreppyHub/PreppyHub/refs/heads/main/PreppyHub",
+        true
+    ))()
+end)
+
+createButton("Chat Bypass", function()
+    loadstring(game:HttpGet(
+        "https://api.luarmor.net/files/v3/loaders/a675d4a69c2e1d8e301a4af260fb719b.lua"
+    ))()
+end)
+
+createButton("Prison Life Admin", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/SkidMaster999/RobloxScript/refs/heads/main/Game/PrisonLife/PissAdmin.lua"
+    ))()
+end)
+
+createButton("FoxnameHub (99 Nights)", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/caomod2077/Script/refs/heads/main/FoxnameHub.lua"
+    ))()
+end)
+
+createButton("Nexus MM2 Script", function()
+    loadstring(game:HttpGet(
+        "https://raw.githubusercontent.com/s-o-a-b/nexus/main/loadstring"
+    ))()
+end)
+
